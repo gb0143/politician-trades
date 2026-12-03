@@ -79,6 +79,10 @@ def signals(conn, *, status: str | None = None, direction: str | None = None,
             status_value = "upcoming"
         elif exits and max(exits.values()) >= today:
             status_value = "active"
+        elif not exits:
+            # Entry has happened, but no exit is yet priced: the
+            # position is still open, not closed.
+            status_value = "active"
         else:
             status_value = "closed"
         returns = {}
