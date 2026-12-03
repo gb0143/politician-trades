@@ -79,11 +79,14 @@ The app runs a read-only FastAPI service over `data/politrader.db`. In productio
 
 ## Deployment
 
-- GitHub Pages: the repository pushes a static export under `docs/`
-  (generated with `.venv/bin/politrader export`). The GitHub Actions
-  workflow at `.github/workflows/pages.yml` deploys that directory to
-  `https://gb0143.github.io/politician-trades/`. Data is refreshed by
-  rebuilding the database, re-exporting, and pushing.
+Live site: **https://gb0143.github.io/politician-trades/**
+
+- GitHub Pages: a static export under `docs/` (generated with
+  `.venv/bin/politrader export`) is mirrored to the `gh-pages` branch,
+  which GitHub Pages serves. Data is refreshed by rebuilding the
+  database, re-exporting, and pushing both branches. The static site
+  keeps the same pages (home, rankings, signals, filings, politicians)
+  with client-side filtering, plus the JSON copies of rankings/signals.
 - Dynamic hosting: Vercel routes all requests to the FastAPI app at
   `api/index.py` (`vercel.json`), or build and run the Docker image.
   The database file included in such a deployment is a snapshot of the
