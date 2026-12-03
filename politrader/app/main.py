@@ -26,6 +26,10 @@ def _conn():
     return conn
 
 
+def _ctx(request):
+    return {"request": request, "base_path": load().base_path}
+
+
 def _today_str() -> str:
     import datetime
 
@@ -92,7 +96,7 @@ def index(request: Request):
             " JOIN politicians p ON p.id=t.politician_id JOIN filings f ON f.id=t.filing_id"
             " ORDER BY t.trade_date DESC LIMIT 15"
         ).fetchall()
-        return templates.TemplateResponse(request, "index.html", {
+        return templates.TemplateResponse(request, "index.html", {**_ctx(request), 
             "counts": counts, "top": top, "upcoming": upcoming, "active": active,
             "recent": recent, "trades": [dict(r) for r in trades_recent],
         })
@@ -105,9 +109,11 @@ def rankings_page(request: Request, horizon: int = 90, min_trades: int = 5):
     conn = _conn()
     try:
         rows = data.rankings(conn, horizon=horizon, min_trades=min_trades)
+        all_horizons = {h: data.rankings(conn, horizon=h, min_trades=1) for h in (30, 90, 180)}
         run = latest_run_id(conn)
-        return templates.TemplateResponse(request, "rankings.html", {
+        return templates.TemplateResponse(request, "rankings.html", {**_ctx(request), 
             "rows": rows, "horizon": horizon, "min_trades": min_trades, "run_id": run,
+            "all_horizons": all_horizons,
         })
     finally:
         conn.close()
@@ -118,7 +124,7 @@ def signals_page(request: Request, status: str | None = None, direction: str | N
     conn = _conn()
     try:
         rows = data.signals(conn, status=status, direction=direction, ticker=ticker, politician=politician)
-        return templates.TemplateResponse(request, "signals.html", {
+        return templates.TemplateResponse(request, "signals.html", {**_ctx(request), 
             "rows": rows, "status": status, "direction": direction, "ticker": ticker, "politician": politician,
         })
     finally:
@@ -138,7 +144,7 @@ def politician_page(request: Request, politician_id: str):
                 if row["politician_id"] == politician_id:
                     rankings_rows.append({"horizon": horizon, **row})
         signals = [s for s in data.signals(conn) if s["politician_id"] == politician_id]
-        return templates.TemplateResponse(request, "politician.html", {
+        return templates.TemplateResponse(request, "politician.html", {**_ctx(request), 
             "person": person, "rankings": rankings_rows, "signals": signals,
         })
     finally:
@@ -149,7 +155,7 @@ def politician_page(request: Request, politician_id: str):
 def filings_page(request: Request):
     conn = _conn()
     try:
-        return templates.TemplateResponse(request, "filings.html", {"rows": data.filings(conn)})
+        return templates.TemplateResponse(request, "filings.html", {**_ctx(request), "rows": data.filings(conn)})
     finally:
         conn.close()
 
@@ -161,6 +167,6 @@ def filing_page(request: Request, filing_id: str):
         detail = data.filing_detail(conn, filing_id)
         if not detail:
             raise HTTPException(404, "filing not found")
-        return templates.TemplateResponse(request, "filing.html", {"filing": detail})
+        return templates.TemplateResponse(request, "filing.html", {**_ctx(request), "filing": detail})
     finally:
         conn.close()

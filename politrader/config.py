@@ -20,6 +20,9 @@ class Settings:
             "politrader/0.1 (+official-disclosure-tracking; contact: dev@example.invalid)",
         )
         self.http_timeout = float(os.environ.get("POLITRADER_HTTP_TIMEOUT", "30"))
+        self.base_path = os.environ.get("POLITRADER_BASE_PATH", "/")
+        if not self.base_path.endswith("/"):
+            self.base_path += "/"
         self.house_base = "https://disclosures-clerk.house.gov/public_disc"
         self.senate_base = "https://efdsearch.senate.gov"
         self.oge_base = "https://extapps2.oge.gov/201/Presiden.nsf"

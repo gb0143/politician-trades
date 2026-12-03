@@ -14,13 +14,13 @@
 <table>
   <tr><th>Politician</th><th>Branch</th><th class="num">Trades</th><th class="num">Mean return</th><th class="num">SPY</th><th class="num">Excess</th></tr>
   {% for r in top %}
-  <tr><td><a href="/politicians/{{ r.politician_id }}">{{ r.full_name }}</a></td><td>{{ r.branch }}</td><td class="num">{{ r.trades_count }}</td>
+  <tr><td><a href="{{ base_path }}politicians/{{ r.politician_id }}">{{ r.full_name }}</a></td><td>{{ r.branch }}</td><td class="num">{{ r.trades_count }}</td>
   <td class="num {{ 'pos' if r.mean_return and r.mean_return>=0 else 'neg' }}">{{ '%.1f%%' % (r.mean_return*100) if r.mean_return is not none else '—' }}</td>
   <td class="num">{{ '%.1f%%' % (r.benchmark_mean_return*100) if r.benchmark_mean_return is not none else '—' }}</td>
   <td class="num {{ 'pos' if r.excess_mean_return and r.excess_mean_return>=0 else 'neg' }}">{{ '%.1f%%' % (r.excess_mean_return*100) if r.excess_mean_return is not none else '—' }}</td></tr>
   {% endfor %}
 </table>
-<p><a href="/rankings">See full rankings →</a></p>
+<p><a href="{{ base_path }}rankings">See full rankings →</a></p>
 
 <h2>Live and upcoming signals</h2>
 <p class="muted">Signals are deduplicated trades. Entry is the first trading day after disclosure.</p>
@@ -31,7 +31,7 @@
   <td class="num">{{ '%.1f%%' % (s.entry_return_30*100) if s.entry_return_30 is not none else '—' }}</td></tr>
   {% endfor %}
   </table>
-<p><a href="/signals">See all signals →</a></p>
+<p><a href="{{ base_path }}signals">See all signals →</a></p>
 
 <h2>Recent trades</h2>
 <table>

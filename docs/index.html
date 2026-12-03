@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politrader — trades, disclosure dates, rankings</title>
+<link rel="stylesheet" href="/politician-trades/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/politician-trades/">Politrader</a>
+  <nav>
+    <a href="/politician-trades/rankings">Rankings</a>
+    <a href="/politician-trades/signals">Signals</a>
+    <a href="/politician-trades/filings">Filings</a>
+    <a href="/politician-trades/api/health">API health</a>
+  </nav>
+</header>
+<main>
+
+<h1>When politicians trade — and when the public sees it</h1>
+<p class="muted">Each row shows both the trade date and the disclosure date. Rankings copy a trade only from the close of the first trading day after disclosure.</p>
+<div class="cards">
+  <div class="card"><b>8</b> politicians</div>
+  <div class="card"><b>46</b> filings</div>
+  <div class="card"><b>641</b> trades</div>
+  <div class="card"><b>177</b> simulated trade-horizons</div>
+</div>
+
+<h2>Top politicians by 90-day excess (min 5 trades)</h2>
+<table>
+  <tr><th>Politician</th><th>Branch</th><th class="num">Trades</th><th class="num">Mean return</th><th class="num">SPY</th><th class="num">Excess</th></tr>
+  
+  <tr><td><a href="/politician-trades/politicians/16456e0a4d014f20b44b22e640e253af">Rand Paul</a></td><td>senate</td><td class="num">34</td>
+  <td class="num pos">4.9%</td>
+  <td class="num">5.6%</td>
+  <td class="num neg">-0.7%</td></tr>
+  
+  <tr><td><a href="/politician-trades/politicians/5b422b0fc4144a64a0a2b8dd335acd7a">Hon. Richard W. Allen</a></td><td>house</td><td class="num">11</td>
+  <td class="num neg">-4.7%</td>
+  <td class="num">5.8%</td>
+  <td class="num neg">-10.5%</td></tr>
+  
+</table>
+<p><a href="/politician-trades/rankings">See full rankings →</a></p>
+
+<h2>Live and upcoming signals</h2>
+<p class="muted">Signals are deduplicated trades. Entry is the first trading day after disclosure.</p>
+<table>
+  <tr><th>Trade</th><th>Disclosure</th><th>Entry</th><th>Ticker</th><th>Status</th><th class="num">30d return</th></tr>
+  
+  </table>
+<p><a href="/politician-trades/signals">See all signals →</a></p>
+
+<h2>Recent trades</h2>
+<table>
+  <tr><th>Trade date</th><th>Disclosure date</th><th>Politician</th><th>Ticker</th><th>Direction</th><th>Asset</th></tr>
+  
+  <tr><td>2026-11-09</td><td>2026-11-25</td><td>Rand Paul</td><td>NVDA</td><td>BUY</td><td>NVIDIA Corporation - Common Stock</td></tr>
+  
+  <tr><td>2026-11-07</td><td>2026-11-25</td><td>Rand Paul</td><td>NVDA</td><td>BUY</td><td>NVIDIA Corporation - Common Stock</td></tr>
+  
+  <tr><td>2026-11-05</td><td>2026-11-25</td><td>Rand Paul</td><td>NVDA</td><td>BUY</td><td>NVIDIA Corporation - Common Stock</td></tr>
+  
+  <tr><td>2025-11-17</td><td>2025-11-18</td><td>Hon. Jake Auchincloss</td><td>STT</td><td>SELL</td><td>State Street Corporation Common Stock (STT)</td></tr>
+  
+  <tr><td>2025-11-14</td><td>2025-12-09</td><td>Hon. Richard W. Allen</td><td>—</td><td>BUY</td><td>US TREASUR NOTE 3.75% DUE 08/15/27 (91282CLG4)</td></tr>
+  
+  <tr><td>2025-11-04</td><td>2025-12-20</td><td>Trump, Donald J</td><td>—</td><td>BUY</td><td>86</td></tr>
+  
+  <tr><td>2025-11-03</td><td>2025-12-20</td><td>Trump, Donald J</td><td>—</td><td>BUY</td><td>105</td></tr>
+  
+  <tr><td>2025-10-21</td><td>2026-08-13</td><td>Rand Paul</td><td>FBGRX</td><td>SELL</td><td>Fidelity Blue Chip Growth Fund</td></tr>
+  
+  <tr><td>2025-10-21</td><td>2026-08-13</td><td>Rand Paul</td><td>FSPGX</td><td>SELL</td><td>Fidelity Large Cap Growth Index Fund</td></tr>
+  
+  <tr><td>2025-10-21</td><td>2026-08-13</td><td>Rand Paul</td><td>FSELX</td><td>SELL</td><td>Semiconductors Portfolio</td></tr>
+  
+  <tr><td>2025-10-20</td><td>2026-08-13</td><td>Rand Paul</td><td>FBGRX</td><td>SELL</td><td>Fidelity Blue Chip Growth Fund</td></tr>
+  
+  <tr><td>2025-10-20</td><td>2026-08-13</td><td>Rand Paul</td><td>FSPGX</td><td>SELL</td><td>Fidelity Large Cap Growth Index Fund</td></tr>
+  
+  <tr><td>2025-10-20</td><td>2026-08-13</td><td>Rand Paul</td><td>FSELX</td><td>SELL</td><td>Semiconductors Portfolio</td></tr>
+  
+  <tr><td>2025-10-10</td><td>2025-11-13</td><td>Hon. Richard W. Allen</td><td>CHD</td><td>SELL</td><td>Church &amp; Dwight Company, Inc. Common Stock (CHD)</td></tr>
+  
+  <tr><td>2025-10-10</td><td>2025-11-13</td><td>Hon. Richard W. Allen</td><td>—</td><td>BUY</td><td>US Treasury Bill 91282CLP4 3.5% Due 9/30/26</td></tr>
+  
+</table>
+
+<p class="disclaimer">Disclosure-tracking tool, not investment advice. Trades copied from an official filing are not recommendations. Rankings use equal-weight returns from the close of the first trading day after the disclosure date; benchmark is SPY.</p>
+</main>
+</body>
+</html>

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Politrader{% endblock %}</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="{{ base_path }}static/style.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="/">Politrader</a>
+  <a class="brand" href="{{ base_path }}">Politrader</a>
   <nav>
-    <a href="/rankings">Rankings</a>
-    <a href="/signals">Signals</a>
-    <a href="/filings">Filings</a>
-    <a href="/api/health">API health</a>
+    <a href="{{ base_path }}rankings">Rankings</a>
+    <a href="{{ base_path }}signals">Signals</a>
+    <a href="{{ base_path }}filings">Filings</a>
+    <a href="{{ base_path }}api/health">API health</a>
   </nav>
 </header>
 <main>

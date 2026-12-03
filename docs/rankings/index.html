@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rankings — Politrader</title>
+<link rel="stylesheet" href="/politician-trades/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/politician-trades/">Politrader</a>
+  <nav>
+    <a href="/politician-trades/rankings">Rankings</a>
+    <a href="/politician-trades/signals">Signals</a>
+    <a href="/politician-trades/filings">Filings</a>
+    <a href="/politician-trades/api/health">API health</a>
+  </nav>
+</header>
+<main>
+
+<h1>Rankings</h1>
+<form id="rank-filter" class="filter" method="get" action="/politician-trades/rankings">
+  <label>Horizon <select name="horizon"><option value="30" >30 days</option><option value="90" selected>90 days</option><option value="180" >180 days</option></select></label>
+  <label>Min trades <input type="number" name="min_trades" value="5" min="1"></label>
+  <button type="submit">Update</button>
+</form>
+<p class="muted">Score is mean excess return over SPY for that horizon (equal weight per signal).</p>
+<table id="rankings-table">
+  <tr><th>Politician</th><th>Branch</th><th class="num">Trades</th><th class="num">Mean return</th><th class="num">SPY</th><th class="num">Excess</th><th class="num">Win rate</th></tr>
+  <tbody id="rankings-body">
+  
+  <tr><td><a href="/politician-trades/politicians/16456e0a4d014f20b44b22e640e253af">Rand Paul</a></td><td>senate</td><td class="num">34</td>
+  <td class="num">4.9%</td>
+  <td class="num">5.6%</td>
+  <td class="num neg">-0.7%</td>
+  <td class="num">85%</td></tr>
+  
+  <tr><td><a href="/politician-trades/politicians/5b422b0fc4144a64a0a2b8dd335acd7a">Hon. Richard W. Allen</a></td><td>house</td><td class="num">11</td>
+  <td class="num">-4.7%</td>
+  <td class="num">5.8%</td>
+  <td class="num neg">-10.5%</td>
+  <td class="num">36%</td></tr>
+  
+  </tbody>
+</table>
+<script id="rank-data" type="application/json">{"30": [{"agency": null, "benchmark_mean_return": -0.0055136467487803265, "branch": "house", "district": "04", "excess_mean_return": 0.014257719596472707, "full_name": "Hon. Jake Auchincloss", "mean_return": 0.00874407284769238, "politician_id": "71e7d2346bb8455586699356204d8bd0", "state": "MA", "trades_count": 4, "win_rate": 0.5}, {"agency": null, "benchmark_mean_return": 0.007066450651884503, "branch": "senate", "district": null, "excess_mean_return": 0.0011166857083342533, "full_name": "Rand Paul", "mean_return": 0.008183136360218756, "politician_id": "16456e0a4d014f20b44b22e640e253af", "state": null, "trades_count": 55, "win_rate": 0.6}, {"agency": null, "benchmark_mean_return": 0.015547625284822564, "branch": "house", "district": "02", "excess_mean_return": -0.019039944867850767, "full_name": "Hon. Cliff Bentz", "mean_return": -0.0034923195830282028, "politician_id": "d6a4e36a689740129e9611c9423028d5", "state": "OR", "trades_count": 2, "win_rate": 0.5}, {"agency": null, "benchmark_mean_return": 0.012130193742308474, "branch": "house", "district": "12", "excess_mean_return": -0.027631079352510836, "full_name": "Hon. Richard W. Allen", "mean_return": -0.015500885610202363, "politician_id": "5b422b0fc4144a64a0a2b8dd335acd7a", "state": "GA", "trades_count": 11, "win_rate": 0.36363636363636365}, {"agency": null, "benchmark_mean_return": 0.02431831768834547, "branch": "house", "district": "04", "excess_mean_return": -0.11347080615861072, "full_name": "Hon. Robert B. Aderholt", "mean_return": -0.08915248847026525, "politician_id": "dc9e63a3b8284d61a08b8b260d444170", "state": "AL", "trades_count": 1, "win_rate": 0.0}], "90": [{"agency": null, "benchmark_mean_return": 0.05592555041141613, "branch": "senate", "district": null, "excess_mean_return": -0.007362975110653341, "full_name": "Rand Paul", "mean_return": 0.048562575300762786, "politician_id": "16456e0a4d014f20b44b22e640e253af", "state": null, "trades_count": 34, "win_rate": 0.8529411764705882}, {"agency": null, "benchmark_mean_return": 0.07665587512789207, "branch": "house", "district": "02", "excess_mean_return": -0.03923536870832456, "full_name": "Hon. Cliff Bentz", "mean_return": 0.03742050641956751, "politician_id": "d6a4e36a689740129e9611c9423028d5", "state": "OR", "trades_count": 2, "win_rate": 0.5}, {"agency": null, "benchmark_mean_return": 0.05783991328726667, "branch": "house", "district": "12", "excess_mean_return": -0.10467433122351998, "full_name": "Hon. Richard W. Allen", "mean_return": -0.04683441793625331, "politician_id": "5b422b0fc4144a64a0a2b8dd335acd7a", "state": "GA", "trades_count": 11, "win_rate": 0.36363636363636365}, {"agency": null, "benchmark_mean_return": 0.048205220347624866, "branch": "house", "district": "04", "excess_mean_return": -0.19277175670523294, "full_name": "Hon. Robert B. Aderholt", "mean_return": -0.14456653635760808, "politician_id": "dc9e63a3b8284d61a08b8b260d444170", "state": "AL", "trades_count": 1, "win_rate": 0.0}, {"agency": null, "benchmark_mean_return": 0.0697045797111448, "branch": "house", "district": "04", "excess_mean_return": -0.2102869342976983, "full_name": "Hon. Jake Auchincloss", "mean_return": -0.1405823545865535, "politician_id": "71e7d2346bb8455586699356204d8bd0", "state": "MA", "trades_count": 4, "win_rate": 0.0}], "180": [{"agency": null, "benchmark_mean_return": 0.07818027738282138, "branch": "senate", "district": null, "excess_mean_return": 0.06637994911243947, "full_name": "Rand Paul", "mean_return": 0.14456022649526085, "politician_id": "16456e0a4d014f20b44b22e640e253af", "state": null, "trades_count": 34, "win_rate": 0.7058823529411765}, {"agency": null, "benchmark_mean_return": 0.02180882665493611, "branch": "house", "district": "02", "excess_mean_return": 0.03143443622097192, "full_name": "Hon. Cliff Bentz", "mean_return": 0.053243262875908026, "politician_id": "d6a4e36a689740129e9611c9423028d5", "state": "OR", "trades_count": 2, "win_rate": 0.5}, {"agency": null, "benchmark_mean_return": 0.13335946334198492, "branch": "house", "district": "12", "excess_mean_return": -0.10602907390279592, "full_name": "Hon. Richard W. Allen", "mean_return": 0.027330389439188994, "politician_id": "5b422b0fc4144a64a0a2b8dd335acd7a", "state": "GA", "trades_count": 11, "win_rate": 0.45454545454545453}, {"agency": null, "benchmark_mean_return": 0.16322878307754318, "branch": "house", "district": "04", "excess_mean_return": -0.34345105016019895, "full_name": "Hon. Robert B. Aderholt", "mean_return": -0.18022226708265576, "politician_id": "dc9e63a3b8284d61a08b8b260d444170", "state": "AL", "trades_count": 1, "win_rate": 0.0}, {"agency": null, "benchmark_mean_return": 0.16918951179767178, "branch": "house", "district": "04", "excess_mean_return": -0.4561724781236777, "full_name": "Hon. Jake Auchincloss", "mean_return": -0.28698296632600595, "politician_id": "71e7d2346bb8455586699356204d8bd0", "state": "MA", "trades_count": 4, "win_rate": 0.0}]}</script>
+<script>
+(function(){
+  var form=document.getElementById('rank-filter');
+  var body=document.getElementById('rankings-body');
+  var raw=document.getElementById('rank-data');
+  if(!form||!body||!raw) return;
+  var data=JSON.parse(raw.textContent);
+  var base=form.querySelector('a')||'';
+  function pct(x){ return x===null||x===undefined?'—':(x*100).toFixed(1)+'%'; }
+  function render(){
+    var horizon=form.elements['horizon'].value;
+    var min=parseInt(form.elements['min_trades'].value||'1',10);
+    var rows=(data[horizon]||[]).filter(function(r){ return r.trades_count>=min; });
+    body.innerHTML=rows.map(function(r){
+      var cls=r.excess_mean_return && r.excess_mean_return>=0?'pos':'neg';
+      return '<tr><td><a href="/politician-trades/politicians/'+r.politician_id+'">'+r.full_name+'</a></td><td>'+r.branch+'</td><td class="num">'+r.trades_count+'</td><td class="num">'+pct(r.mean_return)+'</td><td class="num">'+pct(r.benchmark_mean_return)+'</td><td class="num '+cls+'">'+pct(r.excess_mean_return)+'</td><td class="num">'+(r.win_rate===null?'—':(r.win_rate*100).toFixed(0)+'%')+'</td></tr>';
+    }).join('');
+  }
+  form.addEventListener('submit',function(e){ e.preventDefault(); render(); });
+  form.elements['horizon'].addEventListener('change',render);
+  form.elements['min_trades'].addEventListener('input',render);
+})();
+</script>
+
+<p class="disclaimer">Disclosure-tracking tool, not investment advice. Trades copied from an official filing are not recommendations. Rankings use equal-weight returns from the close of the first trading day after the disclosure date; benchmark is SPY.</p>
+</main>
+</body>
+</html>

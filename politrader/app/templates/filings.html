@@ -4,6 +4,6 @@
 <h1>Filings</h1>
 <p class="muted">Each filing's disclosure date is the public date; trades within it have their own trade dates.</p>
 <table><tr><th>Politician</th><th>Source</th><th>Type</th><th>Filing date</th><th>Disclosure date</th><th class="num">Trades</th></tr>
-{% for f in rows %}<tr><td><a href="/politicians/{{ f.politician_id }}">{{ f.full_name }}</a></td><td>{{ f.source }}</td><td>{{ f.filing_type }}</td><td>{{ f.filing_date or '—' }}</td><td>{{ f.disclosure_date }}</td><td class="num"><a href="/filings/{{ f.id }}">{{ f.trade_count }}</a></td></tr>{% endfor %}
+{% for f in rows %}<tr><td><a href="{{ base_path }}politicians/{{ f.politician_id }}">{{ f.full_name }}</a></td><td>{{ f.source }}</td><td>{{ f.filing_type }}</td><td>{{ f.filing_date or '—' }}</td><td>{{ f.disclosure_date }}</td><td class="num"><a href="{{ base_path }}filings/{{ f.id }}">{{ f.trade_count }}</a></td></tr>{% endfor %}
 </table>
 {% endblock %}

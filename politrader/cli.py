@@ -53,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
 
+    sub.add_parser("export", help="Generate a static site into docs/ for GitHub Pages.")
+
     args = parser.parse_args(argv)
     settings = load()
     if args.command == "init-db":
@@ -75,6 +77,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "ingest-oge":
         print(json.dumps(ingest_oge(settings, name=args.name, limit=args.limit), indent=2))
+        return 0
+    if args.command == "export":
+        from .export import export_site
+
+        count = export_site()
+        print(f"exported {count} pages to docs/")
         return 0
     if args.command == "serve":
         import uvicorn

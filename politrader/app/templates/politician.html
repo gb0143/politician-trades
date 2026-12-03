@@ -12,7 +12,7 @@
 {% for s in signals %}<tr><td>{{ s.ticker }}</td><td>{{ s.trade_date }}</td><td>{{ s.disclosure_date }}</td><td>{{ s.entry_date or '—' }}</td><td>{{ s.direction }}</td><td>{{ s.status }}</td></tr>{% endfor %}
 </table>
 <h2>Filings</h2>
-<ul>{% for f in person.filings %}<li><a href="/filings/{{ f.id }}">{{ f.filing_type }} — disclosed {{ f.disclosure_date }}</a> ({{ f.source }})</li>{% endfor %}</ul>
+<ul>{% for f in person.filings %}<li><a href="{{ base_path }}filings/{{ f.id }}">{{ f.filing_type }} — disclosed {{ f.disclosure_date }}</a> ({{ f.source }})</li>{% endfor %}</ul>
 <h2>Recent trades</h2>
 <table><tr><th>Trade</th><th>Disclosure</th><th>Direction</th><th>Asset</th><th>Ticker</th><th>Amount</th></tr>
 {% for t in person.trades %}<tr><td>{{ t.trade_date }}</td><td>{{ t.disclosure_date }}</td><td>{{ t.direction }}</td><td>{{ t.asset_name }}</td><td>{{ t.ticker or '—' }}</td><td>{{ t.amount_text or '—' }}</td></tr>{% endfor %}

@@ -79,11 +79,15 @@ The app runs a read-only FastAPI service over `data/politrader.db`. In productio
 
 ## Deployment
 
-```bash
-vercel deploy
-```
-
-`vercel.json` routes all requests to the FastAPI app at `api/index.py`. The database file included in the deployment is a snapshot of the locally built DB; refresh by rebuilding the DB and re-deploying.
+- GitHub Pages: the repository pushes a static export under `docs/`
+  (generated with `.venv/bin/politrader export`). The GitHub Actions
+  workflow at `.github/workflows/pages.yml` deploys that directory to
+  `https://gb0143.github.io/politician-trades/`. Data is refreshed by
+  rebuilding the database, re-exporting, and pushing.
+- Dynamic hosting: Vercel routes all requests to the FastAPI app at
+  `api/index.py` (`vercel.json`), or build and run the Docker image.
+  The database file included in such a deployment is a snapshot of the
+  locally built DB.
 
 The project uses SQLite in `data/politrader.db` by default
 (`POLITRADER_DB` overrides it). Raw PDFs/filings are saved under
