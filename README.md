@@ -6,11 +6,13 @@ dates that matter: **when the trade happened** (`trade_date`) and
 tracking tool, not investment advice. Trades copied from an official
 filing are not recommendations.
 
-## Scope of this build (phase 1)
+## Scope of this build
 
 A clean, queryable database of trades and filings, for Congress plus
-the executive branch. Simulation and user-facing recommendations are
-later phases; nothing here scores or recommends a politician yet.
+the executive branch, plus a simulation of copying each trade from the
+public date. A politician's score is mean excess return over the
+benchmark, not a recommendation to trade — this is still a disclosure-
+tracking tool, not investment advice.
 
 | Source | Coverage | How it is fetched |
 | --- | --- | --- |
@@ -68,7 +70,36 @@ The project uses SQLite in `data/politrader.db` by default
 .venv/bin/politrader ingest-senate --last-name Paul
 .venv/bin/politrader ingest-oge --name Trump --limit 5
 .venv/bin/politrader list-trades --limit 20
+.venv/bin/politrader prices
+.venv/bin/politrader simulate
+.venv/bin/politrader rank --horizon 90 --min-trades 5
 ```
+
+## Simulation rule
+
+The rule is intentionally late and simple:
+
+- Entry: adjusted close of the first trading day **after** the
+  disclosure date. A filing during a trading day cannot be traded at
+  that close without lookahead.
+- Exit: adjusted close N trading days after entry, N in 30, 90 or 180.
+- Prices: Yahoo Finance adjusted close for the ticker and for the
+  benchmark `SPY`. Prices start at the earliest filing's disclosure
+  date and run to today by default (`--start`/`--end` override).
+- Direction: a purchase is a long position, a sale is a short position.
+- Deduplication: one signal per `(politician, ticker, trade_date,
+  direction)` across filings, disclosed at the earliest filing date in
+  the group. Annual reports repeat PTR trades, so without dedupe they
+  would count twice.
+- Weighting: equal weight per signal. A politician's score is the mean
+  trade return over the horizon, and the mean SPY return over the same
+  entry/exit windows for those signals. Excess = mean − benchmark mean.
+- Excluded from simulation: trades with no ticker, `EXCHANGE` trades,
+  and cash-like assets (money-market funds, cash-reserve funds, etc).
+  Those trades stay in `trades`; they simply get no simulation rows.
+- The sample ranking is small and specific to its entry periods; it
+  is a tracking tool, not a follow-list. User-facing recommendations
+  are a later phase.
 
 ## Known gaps
 

@@ -220,6 +220,121 @@ def counts(conn: sqlite3.Connection) -> dict[str, int]:
         "prices",
         "document_requests",
         "ingest_runs",
+        "simulation_runs",
+        "trade_simulations",
+        "politician_simulations",
     ):
         out[table] = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     return out
+
+
+def upsert_prices(conn: sqlite3.Connection, rows: list[tuple]) -> int:
+    """Insert price rows (upserting on conflict). Returns new rows added."""
+    inserted = 0
+    for row in rows:
+        exists = conn.execute(
+            "SELECT 1 FROM prices WHERE ticker=? AND date=?", (row[0], row[1])
+        ).fetchone()
+        if exists:
+            conn.execute(
+                "UPDATE prices SET open=?, high=?, low=?, close=?, adj_close=?, volume=?"
+                " WHERE ticker=? AND date=?",
+                (*row[2:8], row[0], row[1]),
+            )
+            continue
+        conn.execute(
+            "INSERT INTO prices(ticker, date, open, high, low, close, adj_close, volume, source)"
+            " VALUES(?,?,?,?,?,?,?,?,?)",
+            row,
+        )
+        inserted += 1
+    return inserted
+
+
+def create_simulation_run(
+    conn: sqlite3.Connection,
+    *,
+    run_label: str,
+    entry_rule: str = "next_trading_day_close",
+    horizons: list[int] | None = None,
+    weighting: str = "equal",
+) -> str:
+    run_id = _new_id()
+    horizons = horizons or [30, 90, 180]
+    conn.execute(
+        "INSERT INTO simulation_runs(id, run_label, entry_rule, horizons, weighting)"
+        " VALUES(?, ?, ?, ?, ?)",
+        (run_id, run_label, entry_rule, ",".join(str(h) for h in horizons), weighting),
+    )
+    return run_id
+
+
+def add_trade_simulation(
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    trade_id: str | None,
+    signal_key: str,
+    politician_id: str,
+    ticker: str,
+    entry_date: str,
+    exit_date: str,
+    horizon: int,
+    entry_price: float,
+    exit_price: float,
+    trade_return: float,
+    benchmark_return: float,
+    excess_return: float,
+) -> None:
+    conn.execute(
+        "INSERT INTO trade_simulations(id, simulation_run_id, trade_id, signal_key,"
+        " politician_id, ticker, entry_date, exit_date, horizon_days, entry_price,"
+        " exit_price, trade_return, benchmark_return, excess_return)"
+        " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (
+            _new_id(),
+            run_id,
+            trade_id,
+            signal_key,
+            politician_id,
+            ticker,
+            entry_date,
+            exit_date,
+            horizon,
+            entry_price,
+            exit_price,
+            trade_return,
+            benchmark_return,
+            excess_return,
+        ),
+    )
+
+
+def add_politician_simulation(
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    politician_id: str,
+    horizon: int,
+    trades_count: int,
+    mean_return: float | None,
+    benchmark_mean: float | None,
+    excess_mean: float | None,
+    win_rate: float | None,
+) -> None:
+    conn.execute(
+        "INSERT INTO politician_simulations(id, simulation_run_id, politician_id,"
+        " horizon_days, trades_count, mean_return, benchmark_mean_return,"
+        " excess_mean_return, win_rate) VALUES(?,?,?,?,?,?,?,?,?)",
+        (
+            _new_id(),
+            run_id,
+            politician_id,
+            horizon,
+            trades_count,
+            mean_return,
+            benchmark_mean,
+            excess_mean,
+            win_rate,
+        ),
+    )

@@ -85,6 +85,47 @@ CREATE TABLE IF NOT EXISTS document_requests (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS document_requests_status ON document_requests(status);
+CREATE TABLE IF NOT EXISTS simulation_runs (
+  id TEXT PRIMARY KEY,
+  run_label TEXT NOT NULL,
+  entry_rule TEXT NOT NULL DEFAULT 'next_trading_day_close',
+  horizons TEXT NOT NULL DEFAULT '30,90,180',
+  weighting TEXT NOT NULL DEFAULT 'equal',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+-- A simulated signal is a deduplicated trade (one politician, ticker,
+-- trade date and direction, possibly filed in several filings). The
+-- entry is set from the earliest public disclosure of the group, and a
+-- representative trade is stored for audit.
+CREATE TABLE IF NOT EXISTS trade_simulations (
+  id TEXT PRIMARY KEY,
+  simulation_run_id TEXT NOT NULL REFERENCES simulation_runs(id),
+  trade_id TEXT REFERENCES trades(id),
+  signal_key TEXT NOT NULL,
+  politician_id TEXT NOT NULL REFERENCES politicians(id),
+  ticker TEXT NOT NULL,
+  entry_date TEXT,
+  exit_date TEXT,
+  horizon_days INTEGER NOT NULL,
+  entry_price REAL,
+  exit_price REAL,
+  trade_return REAL,
+  benchmark_return REAL,
+  excess_return REAL,
+  UNIQUE (simulation_run_id, signal_key, horizon_days)
+);
+CREATE TABLE IF NOT EXISTS politician_simulations (
+  id TEXT PRIMARY KEY,
+  simulation_run_id TEXT NOT NULL REFERENCES simulation_runs(id),
+  politician_id TEXT NOT NULL REFERENCES politicians(id),
+  horizon_days INTEGER NOT NULL,
+  trades_count INTEGER NOT NULL,
+  mean_return REAL,
+  benchmark_mean_return REAL,
+  excess_mean_return REAL,
+  win_rate REAL,
+  UNIQUE (simulation_run_id, politician_id, horizon_days)
+);
 CREATE TABLE IF NOT EXISTS ingest_runs (
   id TEXT PRIMARY KEY,
   source TEXT NOT NULL,
