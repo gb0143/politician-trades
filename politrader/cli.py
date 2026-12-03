@@ -49,6 +49,10 @@ def main(argv: list[str] | None = None) -> int:
     rank.add_argument("--min-trades", type=int, default=5)
     rank.add_argument("--run-id", default=None)
 
+    serve = sub.add_parser("serve", help="Start the web app.")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
+
     args = parser.parse_args(argv)
     settings = load()
     if args.command == "init-db":
@@ -71,6 +75,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "ingest-oge":
         print(json.dumps(ingest_oge(settings, name=args.name, limit=args.limit), indent=2))
+        return 0
+    if args.command == "serve":
+        import uvicorn
+
+        from .app.main import app
+
+        uvicorn.run(app, host=args.host, port=args.port)
         return 0
     if args.command == "prices":
         print(json.dumps(load_prices(settings, start=args.start, end=args.end), indent=2))

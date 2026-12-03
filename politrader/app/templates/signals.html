@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Signals — Politrader{% endblock %}
+{% block content %}
+<h1>Signals — what to trade, and when</h1>
+<p class="muted">One row per deduplicated trade. Entry is the first trading day after disclosure. Returns shown are the simulated result from that entry for each horizon.</p>
+<form class="filter" method="get" action="/signals">
+  <label>Status <select name="status"><option value="">All</option><option value="active" {% if status=='active' %}selected{% endif %}>active</option><option value="upcoming" {% if status=='upcoming' %}selected{% endif %}>upcoming</option><option value="closed" {% if status=='closed' %}selected{% endif %}>closed</option></select></label>
+  <label>Direction <select name="direction"><option value="">All</option><option value="BUY" {% if direction=='BUY' %}selected{% endif %}>BUY</option><option value="SELL" {% if direction=='SELL' %}selected{% endif %}>SELL</option></select></label>
+  <label>Ticker <input name="ticker" value="{{ ticker or '' }}"></label>
+  <label>Politician <input name="politician" value="{{ politician or '' }}"></label>
+  <button type="submit">Filter</button>
+</form>
+<table>
+  <tr><th>Politician</th><th>Ticker</th><th>Trade</th><th>Disclosure</th><th>Entry</th><th>Direction</th><th>Status</th><th class="num">30d</th><th class="num">90d</th><th class="num">180d</th></tr>
+  {% for s in rows %}
+  <tr><td><a href="/politicians/{{ s.politician_id }}">{{ s.politician_name }}</a></td><td>{{ s.ticker }}</td><td>{{ s.trade_date }}</td><td>{{ s.disclosure_date }}</td><td>{{ s.entry_date or '—' }}</td><td>{{ s.direction }}</td><td><span class="chip">{{ s.status }}</span></td>
+  <td class="num">{{ '%.1f%%' % (s.returns[30].trade_return*100) if s.returns.get(30) else '—' }}</td>
+  <td class="num">{{ '%.1f%%' % (s.returns[90].trade_return*100) if s.returns.get(90) else '—' }}</td>
+  <td class="num">{{ '%.1f%%' % (s.returns[180].trade_return*100) if s.returns.get(180) else '—' }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

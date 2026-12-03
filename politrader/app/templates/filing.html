@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Filing — Politrader{% endblock %}
+{% block content %}
+<h1>Filing: {{ filing.filing_type }}</h1>
+<p class="muted">Politician: <a href="/politicians/{{ filing.politician_id }}">{{ filing.full_name }}</a> · source {{ filing.source }} · filing date {{ filing.filing_date or '—' }} · <b>disclosure date {{ filing.disclosure_date }}</b>{% if filing.filing_url %} · <a href="{{ filing.filing_url }}" target="_blank" rel="noreferrer">original filing ↗</a>{% endif %}</p>
+<table><tr><th>#</th><th>Trade date</th><th>Direction</th><th>Asset</th><th>Ticker</th><th>Amount</th><th>Confidence</th></tr>
+{% for t in filing.trades %}<tr><td>{{ t.source_trade_index }}</td><td>{{ t.trade_date or '—' }}</td><td>{{ t.direction }}</td><td>{{ t.asset_name }}</td><td>{{ t.ticker or '—' }}</td><td>{{ t.amount_text or '—' }}</td><td>{{ t.resolve_confidence }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Rankings — Politrader{% endblock %}
+{% block content %}
+<h1>Rankings</h1>
+<form class="filter" method="get" action="/rankings">
+  <label>Horizon <select name="horizon"><option value="30" {% if horizon==30 %}selected{% endif %}>30 days</option><option value="90" {% if horizon==90 %}selected{% endif %}>90 days</option><option value="180" {% if horizon==180 %}selected{% endif %}>180 days</option></select></label>
+  <label>Min trades <input type="number" name="min_trades" value="{{ min_trades }}" min="1"></label>
+  <button type="submit">Update</button>
+</form>
+<p class="muted">Score is mean excess return over SPY for that horizon (equal weight per signal).</p>
+<table>
+  <tr><th>Politician</th><th>Branch</th><th class="num">Trades</th><th class="num">Mean return</th><th class="num">SPY</th><th class="num">Excess</th><th class="num">Win rate</th></tr>
+  {% for r in rows %}
+  <tr><td><a href="/politicians/{{ r.politician_id }}">{{ r.full_name }}</a></td><td>{{ r.branch }}</td><td class="num">{{ r.trades_count }}</td>
+  <td class="num">{{ '%.1f%%' % (r.mean_return*100) if r.mean_return is not none else '—' }}</td>
+  <td class="num">{{ '%.1f%%' % (r.benchmark_mean_return*100) if r.benchmark_mean_return is not none else '—' }}</td>
+  <td class="num {{ 'pos' if r.excess_mean_return and r.excess_mean_return>=0 else 'neg' }}">{{ '%.1f%%' % (r.excess_mean_return*100) if r.excess_mean_return is not none else '—' }}</td>
+  <td class="num">{{ '%.0f%%' % (r.win_rate*100) if r.win_rate is not none else '—' }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

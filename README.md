@@ -57,6 +57,34 @@ uv pip install -e ".[dev]"
 .venv/bin/politrader init-db
 ```
 
+### Web app
+
+```bash
+.venv/bin/politrader serve
+```
+
+Open http://127.0.0.1:8000. Pages:
+
+| Route | Shows |
+| --- | --- |
+| `/` | Stats, top 90-day rankings, active/upcoming signals, recent trades |
+| `/rankings?horizon=90&min_trades=5` | Politicians by excess return for that horizon |
+| `/signals` | One deduplicated trade signal per row, filterable by status, direction, ticker and politician, with trade date, disclosure date, entry date and simulated returns |
+| `/politicians/{id}` | That politician's horizon returns, filings, recent trades |
+| `/filings`, `/filings/{id}` | Filings with disclosure dates and their trades |
+
+JSON endpoints: `/api/health`, `/api/rankings`, `/api/signals`, `/api/trades`.
+
+The app runs a read-only FastAPI service over `data/politrader.db`. In production the same app is deployed on Vercel (see `vercel.json` and `api/index.py`); a `Dockerfile` for container hosting is also provided.
+
+## Deployment
+
+```bash
+vercel deploy
+```
+
+`vercel.json` routes all requests to the FastAPI app at `api/index.py`. The database file included in the deployment is a snapshot of the locally built DB; refresh by rebuilding the DB and re-deploying.
+
 The project uses SQLite in `data/politrader.db` by default
 (`POLITRADER_DB` overrides it). Raw PDFs/filings are saved under
 `raw/` (`POLITRADER_RAW_DIR` overrides it).

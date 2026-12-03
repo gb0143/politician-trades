@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Politrader{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Politrader</a>
+  <nav>
+    <a href="/rankings">Rankings</a>
+    <a href="/signals">Signals</a>
+    <a href="/filings">Filings</a>
+    <a href="/api/health">API health</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+<p class="disclaimer">Disclosure-tracking tool, not investment advice. Trades copied from an official filing are not recommendations. Rankings use equal-weight returns from the close of the first trading day after the disclosure date; benchmark is SPY.</p>
+</main>
+</body>
+</html>
